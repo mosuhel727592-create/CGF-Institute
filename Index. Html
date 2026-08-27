@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CGF Institute | Online Result Portal</title>
+
+<!-- QR Code Generate -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+
+body{
+    background:linear-gradient(135deg,#eef8ff,#ffffff,#edfff3);
+    color:#172033;
+}
+
+header{
+    background:linear-gradient(135deg,#006b35,#008c4a,#006bb3);
+    color:white;
+    padding:12px;
+    text-align:center;
+    box-shadow:0 5px 20px #0004;
+}
+
+.header-logo{
+    width:75px;
+    height:75px;
+    object-fit:contain;
+    background:white;
+    border-radius:50%;
+    animation:logo 2s infinite alternate;
+}
+
+@keyframes logo{
+    from{transform:scale(1)}
+    to{transform:scale(1.08) rotate(3deg)}
+}
+
+header h1{
+    font-size:21px;
+    margin:5px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 3px white}
+    to{text-shadow:0 0 18px #fff}
+}
+
+nav button{
+    border:0;
+    padding:9px 14px;
+    margin:4px;
+    border-radius:20px;
+    background:#ffffff22;
+    color:white;
+    cursor:pointer;
+}
+
+nav button:hover{
+    background:white;
+    color:#006b35;
+}
+
+.page{
+    display:none;
+    padding:30px 15px;
+    min-height:75vh;
+    animation:page .6s ease;
+}
+
+.page.active{display:block}
+
+@keyframes page{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:none}
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 12px 35px #12345622;
+    margin-bottom:20px;
+}
+
+.hero{
+    text-align:center;
+    padding:30px;
+}
+
+.hero-logo{
+    width:170px;
+    height:170px;
+    object-fit:contain;
+    animation:heroLogo 3s infinite alternate;
+}
+
+@keyframes heroLogo{
+    from{transform:scale(1)}
+    to{transform:scale(1.08)}
+}
+
+.hero h2{
+    color:#004578;
+    font-size:clamp(25px,6vw,45px);
+    margin:15px 0;
+}
+
+.animated{
+    font-size:22px;
+    font-weight:bold;
+    background:linear-gradient(
+        90deg,
+        #00833d,#008ed1,#9a35ff,#ff9500,#00833d
+    );
+    background-size:300%;
+    color:transparent;
+    background-clip:text;
+    -webkit-background-clip:text;
+    animation:gradient 5s linear infinite;
+}
+
+@keyframes gradient{
+    to{background-position:300%}
+}
+
+.btn{
+    border:0;
+    padding:11px 22px;
+    margin:7px;
+    border-radius:8px;
+    background:#006bb3;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px #006bb355;
+}
+
+.green{background:#16803d}
+.orange{background:#ed9200}
+.red{background:#d62839}
+
+.group{
+    margin-bottom:15px;
+}
+
+.group label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+.group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #aaa;
+    border-radius:7px;
+}
+
+.otp{
+    display:none;
+    background:#fff8df;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+    border:1px solid #ffd76a;
+}
+
+.demo{
+    text-align:center;
+    color:#805900;
+    margin-top:8px;
+}
+
+.photo-area{
+    text-align:center;
+    padding:15px;
+    border:2px dashed #0077bd;
+    border-radius:12px;
+    background:#f4fbff;
+    margin-bottom:18px;
+}
+
+.preview{
+    display:none;
+    width:110px;
+    height:135px;
+    object-fit:cover;
+    margin:12px auto;
+    border:4px solid #006bb3;
+    border-radius:8px;
+}
+
+.course-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:18px;
+}
+
+.course{
+    background:white;
+    padding:25px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 8px 25px #12345620;
+    transition:.4s;
+}
+
+.course:hover{
+    transform:translateY(-8px);
+}
+
+.course-icon{
+    font-size:40px;
+}
+
+.course h3{
+    color:#00613b;
+    margin:8px;
+}
+
+/* MARKSHEET */
+
+.result{
+    display:none;
+    margin-top:25px;
+}
+
+.marksheet{
+    background:white;
+    border:6px double #00623a;
+    padding:12px;
+    border-radius:8px;
+    box-shadow:0 15px 40px #0003;
+    animation:marksheet 1s ease;
+}
+
+@keyframes marksheet{
+    from{
+        opacity:0;
+        transform:scale(.8) rotateX(30deg)
+    }
+    to{
+        opacity:1;
+        transform:none
+    }
+}
+
+.top-line{
+    height:8px;
+    background:linear-gradient(
+        90deg,#006b35,#00a5df,#ffb000,#006b35
+    );
+    background-size:300%;
+    animation:line 4s linear infinite;
+}
+
+@keyframes line{
+    to{background-position:300%}
+}
+
+.ms-header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    text-align:center;
+    padding:15px;
+}
+
+.ms-logo{
+    width:100px;
+    height:100px;
+    object-fit:contain;
+    animation:mslogo 5s linear infinite;
+}
+
+@keyframes mslogo{
+    to{transform:rotate(360deg)}
+}
+
+.ms-header h1{
+    color:#004578;
+    font-size:22px;
+}
+
+.result-title{
+    text-align:center;
+    background:#006b35;
+    color:white;
+    padding:10px;
+    font-weight:bold;
+}
+
+.student-photo{
+    text-align:center;
+    margin:18px;
+}
+
+.student-photo img{
+    width:120px;
+    height:145px;
+    object-fit:cover;
+    border:4px solid #006bb3;
+    padding:4px;
+    border-radius:8px;
+    animation:studentphoto 2s infinite alternate;
+}
+
+@keyframes studentphoto{
+    to{
+        transform:scale(1.05);
+        box-shadow:0 8px 25px #0077cc66;
+    }
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th,td{
+    border:1px solid #8998a5;
+    padding:9px;
+    text-align:center;
+}
+
+th{
+    background:#dff0ff;
+    color:#004578;
+}
+
+.details td:nth-child(odd){
+    background:#edf6fc;
+    font-weight:bold;
+}
+
+.summary{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-top:18px;
+}
+
+.summary div{
+    border:1px solid #aaa;
+    text-align:center;
+    padding:12px;
+    background:#f8fcff;
+}
+
+.summary strong{
+    display:block;
+    font-size:12px;
+    color:#005080;
+}
+
+.summary span{
+    display:block;
+    font-size:18px;
+    font-weight:bold;
+    margin-top:5px;
+}
+
+.pass{
+    color:green!important;
+    font-weight:bold;
+}
+
+.fail{
+    color:red!important;
+    font-weight:bold;
+}
+
+.status{
+    text-align:center;
+    margin:18px 0;
+    padding:12px;
+    border:2px solid green;
+    color:green;
+    font-size:20px;
+    font-weight:bold;
+    animation:status 1.5s infinite alternate;
+}
+
+@keyframes status{
+    to{box-shadow:0 0 20px #16803d66}
+}
+
+.qr-area{
+    text-align:center;
+    margin-top:25px;
+    padding:15px;
+    border:1px dashed #777;
+}
+
+#qrcode{
+    display:flex;
+    justify-content:center;
+    margin:12px;
+}
+
+.signature{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    margin-top:40px;
+}
+
+.signature div{
+    text-align:center;
+    border-top:1px solid #555;
+    padding-top:6px;
+}
+
+.scanner-box{
+    text-align:center;
+}
+
+#reader{
+    width:100%;
+    max-width:500px;
+    margin:20px auto;
+}
+
+footer{
+    background:#003b22;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+@media(max-width:650px){
+    header h1{font-size:15px}
+    .header-logo{width:60px;height:60px}
+    .ms-header{flex-direction:column}
+    .ms-header h1{font-size:17px}
+    .summary{grid-template-columns:repeat(2,1fr)}
+    th,td{font-size:10px;padding:6px}
+    .details td{font-size:10px}
+}
+
+@media print{
+    body{background:white}
+    header,nav,footer,.no-print{display:none!important}
+    .page{display:none!important}
+    #resultPage{display:block!important;padding:0}
+    .result{display:block!important}
+    .marksheet{box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="cgf_logo_transparent.png" class="header-logo">
+    <h1>CGF INSTITUTE & SKILL DEVELOPMENT</h1>
+    <p>ONLINE RESULT & SKILL DEVELOPMENT PORTAL</p>
+
+    <nav>
+        <button onclick="showPage('home')">🏠 Home</button>
+        <button onclick="showPage('staff')">👨‍💼 Staff</button>
+        <button onclick="showPage('courses')">📚 Courses</button>
+        <button onclick="showPage('result')">📄 Result</button>
+        <button onclick="showPage('scanner')">📷 Scan Result</button>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+<div class="container">
+
+<div class="hero">
+    <img src="cgf_logo_transparent.png" class="hero-logo">
+
+    <div class="card">
+        <h2>Welcome to My CGF Institute Website</h2>
+
+        <div class="animated">
+            🎓 Welcome to CGF Institute —
+            Online Check Your Results
+        </div>
+
+        <p style="line-height:1.8;color:#555">
+        CGF Institute & Skill Development के Online Result Portal पर
+        आपका स्वागत है। यहाँ विद्यार्थी अपना result online check कर सकते हैं
+        और QR Scanner से marksheet भी खोल सकते हैं।
+        </p>
+
+        <button class="btn" onclick="showPage('result')">
+            🔎 Check Result
+        </button>
+
+        <button class="btn orange" onclick="showPage('courses')">
+            📚 Our Courses
+        </button>
+    </div>
+</div>
+
+</div>
+</section>
+
+<!-- STAFF -->
+
+<section id="staff" class="page">
+<div class="container">
+
+<div class="card">
+
+<h2 style="text-align:center;color:#005080">
+👨‍💼 Staff Verification
+</h2>
+
+<div class="photo-area">
+<strong>📷 Staff Photo</strong><br><br>
+
+<input type="file"
+       accept="image/*"
+       capture="user"
+       id="staffPhoto"
+       onchange="previewStaff(event)">
+
+<img id="staffPreview" class="preview">
+</div>
+
+<div class="group">
+<label>Staff Name</label>
+<input id="staffName" placeholder="Enter Staff Name">
+</div>
+
+<div class="group">
+<label>Staff Mobile Number</label>
+<input id="staffMobile"
+       maxlength="10"
+       placeholder="10 Digit Mobile Number">
+</div>
+
+<button class="btn" onclick="sendStaffOTP()">
+📱 Send OTP
+</button>
+
+<div class="otp" id="staffOTPBox">
+
+<div class="group">
+<label>Enter OTP</label>
+<input id="staffOTP" maxlength="6">
+</div>
+
+<button class="btn green" onclick="verifyStaffOTP()">
+✅ Verify Staff
+</button>
+
+<div class="demo" id="staffDemo"></div>
+
+</div>
+</div>
+
+<!-- ADD STUDENT -->
+
+<div class="card" id="staffDashboard" style="display:none">
+
+<h2 style="text-align:center;color:#16803d">
+🎉 Add Student Result
+</h2>
+
+<div class="photo-area">
+
+<strong>📸 Student Photo</strong>
+
+<br><br>
+
+<input type="file"
+       id="studentPhotoFile"
+       accept="image/*"
+       capture="environment"
+       onchange="previewStudent(event)">
+
+<img id="studentPreview" class="preview">
+
+<p>
+यह photo marksheet में सबसे ऊपर दिखाई जाएगी।
+</p>
+
+</div>
+
+<div class="group">
+<label>Roll Number</label>
+<input id="addRoll" type="number" placeholder="2601">
+</div>
+
+<div class="group">
+<label>Student Name</label>
+<input id="addName" placeholder="Student Name">
+</div>
+
+<div class="group">
+<label>Father's Name</label>
+<input id="addFather" placeholder="Father's Name">
+</div>
+
+<div class="group">
+<label>Date of Birth</label>
+<input id="addDob" placeholder="DD/MM/YYYY">
+</div>
+
+<div class="group">
+<label>Registered Mobile</label>
+<input id="addContact"
+       maxlength="10"
+       placeholder="10 Digit Mobile">
+</div>
+
+<div class="group">
+<label>Computer Marks / 100</label>
+<input id="addMarks"
+       type="number"
+       min="0"
+       max="100"
+       placeholder="Marks">
+</div>
+
+<button class="btn green"
+        onclick="saveStudent()">
+💾 Save Student Result
+</button>
+
+<button class="btn red"
+        onclick="staffLogout()">
+🔒 Logout
+</button>
+
+</div>
+</div>
+</section>
+
+<!-- COURSES -->
+
+<section id="courses" class="page">
+
+<div class="container">
+
+<h2 style="text-align:center;color:#005080;margin-bottom:25px">
+📚 CGF Institute Courses
+</h2>
+
+<div class="course-grid">
+
+<div class="course">
+<div class="course-icon">💻</div>
+<h3>CCC</h3>
+<p>Course on Computer Concepts</p>
+</div>
+
+<div class="course">
+<div class="course-icon">🖥️</div>
+<h3>DCA</h3>
+<p>Diploma in Computer Application</p>
+</div>
+
+<div class="course">
+<div class="course-icon">🎓</div>
+<h3>ADCA</h3>
+<p>Advanced Computer Application</p>
+</div>
+
+<div class="course">
+<div class="course-icon">📊</div>
+<h3>Advanced Excel</h3>
+<p>Formula, Charts & Dashboard</p>
+</div>
+
+<div class="course">
+<div class="course-icon">💰</div>
+<h3>Tally</h3>
+<p>Accounting & Tally Skills</p>
+</div>
+
+<div class="course">
+<div class="course-icon">🌐</div>
+<h3>Web Development</h3>
+<p>HTML, CSS & JavaScript</p>
+</div>
+
+<div class="course">
+<div class="course-icon">🐍</div>
+<h3>Python</h3>
+<p>Programming Fundamentals</p>
+</div>
+
+<div class="course">
+<div class="course-icon">📱</div>
+<h3>Digital Skills</h3>
+<p>Computer & Digital Literacy</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- RESULT -->
+
+<section id="result" class="page">
+
+<div class="container">
+
+<div class="card no-print">
+
+<h2 style="text-align:center;color:#005080">
+🔎 Online Result Check
+</h2>
+
+<div class="group">
+<label>Roll Number</label>
+<input id="rollNo" type="number">
+</div>
+
+<div class="group">
+<label>Registered Mobile Number</label>
+<input id="studentMobile"
+       maxlength="10">
+</div>
+
+<button class="btn"
+        onclick="sendStudentOTP()">
+📱 Send OTP
+</button>
+
+<div class="otp" id="studentOTPBox">
+
+<div class="group">
+<label>Enter OTP</label>
+<input id="studentOTP" maxlength="6">
+</div>
+
+<button class="btn green"
+        onclick="verifyStudentOTP()">
+✅ Verify & View Result
+</button>
+
+<div class="demo"
+     id="studentDemo"></div>
+
+</div>
+
+<div id="resultError"
+     style="display:none;color:red;text-align:center">
+❌ Record Not Found
+</div>
+
+</div>
+
+<div class="result" id="resultBox">
+
+<div class="marksheet"
+     id="marksheet">
+
+<div class="top-line"></div>
+
+<div class="ms-header">
+
+<img src="cgf_logo_transparent.png"
+     class="ms-logo">
+
+<div>
+
+<h1>CGF INSTITUTE & SKILL DEVELOPMENT</h1>
+
+<p>An Autonomous Institute Registered under Govt. Guidelines</p>
+
+<p>Institute Code: CGF-UP-01</p>
+
+</div>
+
+</div>
+
+<div class="result-title">
+STATEMENT OF MARKS — EXAMINATION RESULT
+</div>
+
+<!-- STUDENT PHOTO TOP -->
+
+<div class="student-photo">
+
+<img id="markPhoto">
+
+<h4>STUDENT PHOTO</h4>
+
+</div>
+
+<table class="details">
+
+<tr>
+<td>Roll No.</td>
+<td id="mRoll"></td>
+
+<td>DOB</td>
+<td id="mDob"></td>
+</tr>
+
+<tr>
+<td>Student Name</td>
+<td id="mName"></td>
+
+<td>Father's Name</td>
+<td id="mFather"></td>
+</tr>
+
+<tr>
+<td>Mobile</td>
+<td id="mMobile"></td>
+
+<td>Exam</td>
+<td>Computer Fundamental</td>
+</tr>
+
+</table>
+
+<table>
+
+<thead>
+
+<tr>
+<th>S.No.</th>
+<th>Subject</th>
+<th>Max Marks</th>
+<th>Obtained</th>
+<th>Grade</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>1</td>
+
+<td>Computer Fundamental</td>
+
+<td>100</td>
+
+<td id="mMarks"></td>
+
+<td id="mGrade"></td>
+
+<td id="mSubStatus"></td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<div class="summary">
+
+<div>
+<strong>TOTAL</strong>
+<span id="mTotal"></span>
+</div>
+
+<div>
+<strong>MAXIMUM</strong>
+<span>100</span>
+</div>
+
+<div>
+<strong>PERCENTAGE</strong>
+<span id="mPercent"></span>
+</div>
+
+<div>
+<strong>GRADE</strong>
+<span id="mGrade2"></span>
+</div>
+
+</div>
+
+<div id="mStatus" class="status"></div>
+
+<div class="signature">
+
+<div>Controller of Examination</div>
+
+<div>Director / Authorized Signatory</div>
+
+</div>
+
+<!-- AUTOMATIC QR -->
+
+<div class="qr-area">
+
+<h3>📱 Scan QR Code to Open Marksheet</h3>
+
+<p>
+इस QR को scan करने पर इसी student की marksheet automatically खुलेगी।
+</p>
+
+<div id="qrcode"></div>
+
+<strong>
+Verification ID:
+<span id="verificationId"></span>
+</strong>
+
+<br><br>
+
+<button class="btn no-print"
+        onclick="window.print()">
+🖨 Print / Save Marksheet
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SCANNER -->
+
+<section id="scanner" class="page">
+
+<div class="container">
+
+<div class="card scanner-box">
+
+<h2 style="color:#005080">
+📷 Marksheet QR Scanner
+</h2>
+
+<p style="margin:15px">
+Student की marksheet पर दिए गए QR Code को scan करें।
+</p>
+
+<button class="btn green"
+        onclick="startScanner()">
+📷 Start Camera Scanner
+</button>
+
+<div id="reader"></div>
+
+<div id="scanResult"
+     style="font-weight:bold;color:green">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 CGF INSTITUTE & SKILL DEVELOPMENT</p>
+
+<p>
+Online Result Portal | Computer Education | Skill Development
+</p>
+
+<p>🎓 Learn • Develop • Succeed</p>
+
+</footer>
+
+<script>
+
+/* ===============================
+   BASIC VARIABLES
+================================ */
+
+let staffOTP="";
+let studentOTP="";
+let selectedRoll="";
+let studentPhotoData="";
+
+
+/* ===============================
+   PAGE NAVIGATION
+================================ */
+
+function showPage(id){
+
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
+
+document.getElementById(id)
+.classList.add("active");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+/* ===============================
+   PHOTO FUNCTIONS
+================================ */
+
+function readImage(file,callback){
+
+if(!file)return;
+
+let reader=new FileReader();
+
+reader.onload=function(e){
+callback(e.target.result);
+};
+
+reader.readAsDataURL(file);
+
+}
+
+
+function previewStaff(event){
+
+readImage(event.target.files[0],function(src){
+
+document.getElementById("staffPreview").src=src;
+
+document.getElementById("staffPreview")
+.style.display="block";
+
+});
+
+}
+
+
+function previewStudent(event){
+
+readImage(event.target.files[0],function(src){
+
+studentPhotoData=src;
+
+document.getElementById("studentPreview").src=src;
+
+document.getElementById("studentPreview")
+.style.display="block";
+
+});
+
+}
+
+
+/* ===============================
+   STAFF OTP
+================================ */
+
+function sendStaffOTP(){
+
+let name=document.getElementById("staffName")
+.value.trim();
+
+let mobile=document.getElementById("staffMobile")
+.value.trim();
+
+if(!name){
+alert("Staff Name डालें");
+return;
+}
+
+if(!/^[0-9]{10}$/.test(mobile)){
+alert("सही 10 digit mobile number डालें");
+return;
+}
+
+staffOTP=
+Math.floor(
+100000+
+Math.random()*900000
+).toString();
+
+document.getElementById("staffOTPBox")
+.style.display="block";
+
+document.getElementById("staffDemo")
+.innerHTML=
+"Demo OTP: <b>"+staffOTP+
+"</b><br>Real SMS OTP के लिए Firebase Phone Authentication जोड़ें।";
+
+}
+
+
+function verifyStaffOTP(){
+
+let otp=document.getElementById("staffOTP")
+.value.trim();
+
+if(otp!==staffOTP){
+
+alert("❌ गलत OTP");
+return;
+
+}
+
+document.getElementById("staffDashboard")
+.style.display="block";
+
+alert("✅ Staff Verification Successful");
+
+}
+
+
+/* ===============================
+   SAVE STUDENT
+================================ */
+
+function saveStudent(){
+
+let roll=document.getElementById("addRoll")
+.value.trim();
+
+let name=document.getElementById("addName")
+.value.trim();
+
+let father=document.getElementById("addFather")
+.value.trim();
+
+let dob=document.getElementById("addDob")
+.value.trim();
+
+let contact=document.getElementById("addContact")
+.value.trim();
+
+let marks=document.getElementById("addMarks")
+.value.trim();
+
+
+if(
+!roll||
+!name||
+!father||
+!dob||
+!contact||
+!marks
+){
+
+alert("सभी details भरें");
+return;
+
+}
+
+
+if(!/^[0-9]{10}$/.test(contact)){
+
+alert("सही mobile number डालें");
+return;
+
+}
+
+
+if(Number(marks)<0||
+Number(marks)>100){
+
+alert("Marks 0 से 100 के बीच होना चाहिए");
+return;
+
+}
+
+
+let student={
+
+name:name,
+father:father,
+dob:dob,
+contact:contact,
+marks:marks,
+photo:studentPhotoData
+
+};
+
+
+localStorage.setItem(
+"student_"+roll,
+JSON.stringify(student)
+);
+
+
+alert(
+"✅ Student Result Save हो गया\nRoll No: "+roll
+);
+
+
+[
+"addRoll",
+"addName",
+"addFather",
+"addDob",
+"addContact",
+"addMarks"
+].forEach(function(id){
+
+document.getElementById(id).value="";
+
+});
+
+
+studentPhotoData="";
+
+document.getElementById("studentPreview")
+.style.display="none";
+
+document.getElementById("studentPhotoFile")
+.value="";
+
+}
+
+
+/* ===============================
+   STAFF LOGOUT
+================================ */
+
+function staffLogout(){
+
+document.getElementById("staffDashboard")
+.style.display="none";
+
+alert("Staff Logout Successful");
+
+}
+
+
+/* ===============================
+   STUDENT OTP
+================================ */
+
+function sendStudentOTP(){
+
+let roll=document.getElementById("rollNo")
+.value.trim();
+
+let mobile=document.getElementById("studentMobile")
+.value.trim();
+
+if(!roll||!mobile){
+
+alert("Roll Number और Mobile Number डालें");
+
+return;
+
+}
+
+
+let saved=
+localStorage.getItem("student_"+roll);
+
+
+if(!saved){
+
+showError();
+return;
+
+}
+
+
+let data=JSON.parse(saved);
+
+
+if(data.contact!==mobile){
+
+showError();
+return;
+
+}
+
+
+selectedRoll=roll;
+
+
+studentOTP=
+Math.floor(
+100000+
+Math.random()*900000
+).toString();
+
+
+document.getElementById("studentOTPBox")
+.style.display="block";
+
+
+document.getElementById("studentDemo")
+.innerHTML=
+"Demo OTP: <b>"+studentOTP+
+"</b><br>Real SMS OTP के लिए Firebase जोड़ें।";
+
+}
+
+
+function verifyStudentOTP(){
+
+let otp=document.getElementById("studentOTP")
+.value.trim();
+
+
+if(otp!==studentOTP){
+
+alert("❌ गलत OTP");
+return;
+
+}
+
+
+openMarksheet(selectedRoll);
+
+}
+
+
+/* ===============================
+   OPEN MARKSHEET
+================================ */
+
+function openMarksheet(roll){
+
+let saved=
+localStorage.getItem("student_"+roll);
+
+
+if(!saved){
+
+showError();
+return;
+
+}
+
+
+let data=JSON.parse(saved);
+
+
+document.getElementById("mRoll")
+.innerText=roll;
+
+document.getElementById("mName")
+.innerText=data.name;
+
+document.getElementById("mFather")
+.innerText=data.father;
+
+document.getElementById("mDob")
+.innerText=data.dob;
+
+document.getElementById("mMobile")
+.innerText=data.contact;
+
+document.getElementById("mMarks")
+.innerText=data.marks;
+
+document.getElementById("mTotal")
+.innerText=data.marks;
+
+document.getElementById("mPercent")
+.innerText=data.marks+"%";
+
+
+let marks=Number(data.marks);
+
+let grade="F";
+
+
+if(marks>=90)
+grade="A+";
+
+else if(marks>=80)
+grade="A";
+
+else if(marks>=70)
+grade="B+";
+
+else if(marks>=60)
+grade="B";
+
+else if(marks>=50)
+grade="C";
+
+else if(marks>=33)
+grade="D";
+
+
+document.getElementById("mGrade")
+.innerText=grade;
+
+document.getElementById("mGrade2")
+.innerText=grade;
+
+
+let sub=document.getElementById("mSubStatus");
+
+let status=document.getElementById("mStatus");
+
+
+if(marks>=33){
+
+sub.innerText="PASS";
+sub.className="pass";
+
+status.innerText="✓ PASSED";
+status.className="status pass";
+
+}else{
+
+sub.innerText="FAIL";
+sub.className="fail";
+
+status.innerText="✗ FAILED";
+status.className="status fail";
+
+}
+
+
+/* STUDENT PHOTO */
+
+let photo=document.getElementById("markPhoto");
+
+
+if(data.photo){
+
+photo.src=data.photo;
+
+}else{
+
+photo.src=
+"data:image/svg+xml;charset=UTF-8,"+
+encodeURIComponent(
+'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="145">'+
+'<rect width="100%" height="100%" fill="#eee"/>'+
+'<text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">PHOTO</text>'+
+'</svg>'
+);
+
+}
+
+
+/* ===============================
+   AUTOMATIC QR GENERATION
+================================ */
+
+let url=
+location.href.split("#")[0]+
+"#result="+
+encodeURIComponent(roll);
+
+
+document.getElementById("qrcode")
+.innerHTML="";
+
+
+new QRCode(
+document.getElementById("qrcode"),
+{
+text:url,
+width:150,
+height:150,
+correctLevel:QRCode.CorrectLevel.H
+}
+);
+
+
+let verification=
+"CGF-"+roll+"-"+Date.now()
+.toString()
+.slice(-6);
+
+
+document.getElementById("verificationId")
+.innerText=verification;
+
+
+document.getElementById("resultBox")
+.style.display="block";
+
+
+showPage("result");
+
+
+setTimeout(function(){
+
+document.getElementById("resultBox")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+},300);
+
+}
+
+
+/* ===============================
+   ERROR
+================================ */
+
+function showError(){
+
+document.getElementById("resultError")
+.style.display="block";
+
+document.getElementById("studentOTPBox")
+.style.display="none";
+
+}
+
+
+/* ===============================
+   QR SCANNER
+================================ */
+
+let scannerRunning=false;
+
+
+function startScanner(){
+
+if(!("BarcodeDetector" in window)){
+
+alert(
+"इस browser में direct QR Camera Scanner available नहीं है। Chrome के HTTPS website पर try करें।"
+);
+
+return;
+
+}
+
+
+let video=document.createElement("video");
+
+video.autoplay=true;
+video.playsInline=true;
+
+video.style.width="100%";
+video.style.maxWidth="500px";
+
+let reader=document.getElementById("reader");
+
+reader.innerHTML="";
+
+reader.appendChild(video);
+
+
+navigator.mediaDevices
+.getUserMedia({
+video:{
+facingMode:{
+ideal:"environment"
+}
+}
+})
+.then(function(stream){
+
+scannerRunning=true;
+
+video.srcObject=stream;
+
+
+let detector=
+new BarcodeDetector({
+formats:["qr_code"]
+});
+
+
+let scan=function(){
+
+if(!scannerRunning)return;
+
+
+detector.detect(video)
+.then(function(codes){
+
+if(codes.length){
+
+let value=codes[0].rawValue;
+
+
+stream.getTracks()
+.forEach(track=>track.stop());
+
+scannerRunning=false;
+
+
+document.getElementById("scanResult")
+.innerText="✅ QR Successfully Scanned";
+
+
+/*
+   QR में URL:
+   #result=ROLL
+*/
+
+try{
+
+let url=new URL(value);
+
+let roll=
+url.hash
+.replace("#result=","");
+
+
+if(roll){
+
+openMarksheet(
+decodeURIComponent(roll)
+);
+
+}
+
+}catch(e){
+
+/* पुराने/simple QR में केवल roll number */
+
+if(value){
+
+openMarksheet(value);
+
+}
+
+}
+
+
+}else{
+
+requestAnimationFrame(scan);
+
+}
+
+})
+.catch(function(){
+
+requestAnimationFrame(scan);
+
+});
+
+};
+
+
+video.onloadedmetadata=function(){
+
+scan();
+
+};
+
+})
+.catch(function(){
+
+alert(
+"Camera Permission Denied. Browser में Camera Allow करें।"
+);
+
+});
+
+}
+
+
+/* ===============================
+   QR LINK DIRECT OPEN
+================================ */
+
+function openHashResult(){
+
+if(location.hash.startsWith("#result=")){
+
+let roll=
+decodeURIComponent(
+location.hash.substring(8)
+);
+
+let saved=
+localStorage.getItem("student_"+roll);
+
+
+if(saved){
+
+showPage("result");
+
+openMarksheet(roll);
+
+}
+
+}
+
+}
+
+
+window.addEventListener(
+"load",
+openHashResult
+);
+
+</script>
+
+</body>
+</html>
